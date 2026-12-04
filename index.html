@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GoGu Farm | Fresh Local Vegetables</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f6f7ef;
+  color: #254b30;
+}
+header {
+  background: #234e32;
+  color: white;
+  padding: 35px 20px;
+  text-align: center;
+}
+header h1 {
+  font-family: Georgia, serif;
+  font-size: 46px;
+  margin: 0;
+}
+header p {
+  margin: 12px 0;
+}
+.badge {
+  display: inline-block;
+  background: #f4d44c;
+  color: #234e32;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-weight: bold;
+}
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
+h2 {
+  font-family: Georgia, serif;
+}
+.intro {
+  text-align: center;
+  margin-bottom: 25px;
+}
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 15px;
+}
+.product {
+  background: white;
+  padding: 18px 10px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 3px 12px #0000000d;
+  border: 1px solid #e0e6d8;
+}
+.emoji {
+  font-size: 55px;
+  padding: 10px;
+}
+.product h3 {
+  margin: 8px 0;
+}
+.price {
+  color: #35783c;
+  font-weight: bold;
+}
+.quantity {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 15px;
+}
+button {
+  cursor: pointer;
+  border: none;
+  font-size: 17px;
+  border-radius: 8px;
+  background: #387544;
+  color: white;
+  padding: 10px 15px;
+}
+button:hover {
+  background: #234e32;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.notice {
+  background: #e8efda;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 25px 0;
+}
+.basket {
+  background: white;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 3px 12px #0000000d;
+}
+.basket-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+}
+.total {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 20px 0;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccd5c5;
+  border-radius: 8px;
+  font-size: 16px;
+  margin: 8px 0 18px;
+  font-family: inherit;
+}
+label {
+  font-weight: bold;
+}
+.whatsapp {
+  width: 100%;
+  background: #218c4b;
+  padding: 16px;
+  font-weight: bold;
+}
+small {
+  display: block;
+  color: #687565;
+  margin-top: 12px;
+}
+footer {
+  background: #234e32;
+  color: white;
+  text-align: center;
+  padding: 25px;
+  margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🌱 GoGu Farm</h1>
+  <p>Fresh harvest, local goodness.</p>
+  <span class="badge">🐞 Kiltive san pestisid simik</span>
+</header>
+
+<main>
+
+<section class="intro">
+  <h2>Weekly Fresh Veggies</h2>
+  <p>Depi nou karo ziska zot lasiet!</p>
+  <p>Limited harvest • Pre-orders welcome</p>
+</section>
+
+<div class="products" id="products"></div>
+
+<section class="notice">
+  <h3>🌿 Available on request</h3>
+  <p>Brède songe &amp; brède martin</p>
+  <p>Disponibles uniquement sur commande.</p>
+</section>
+
+<section class="basket">
+  <h2>🛒 Your Basket</h2>
+
+  <div id="basketItems"></div>
+  <div class="total" id="total">Total: Rs 0</div>
+
+  <label for="customer">Your name</label>
+  <input type="text" id="customer"
+    placeholder="Enter your name">
+
+  <label for="collection">Collection point</label>
+  <select id="collection">
+    <option value="">Choose collection point</option>
+    <option>Surinam - Saturday</option>
+    <option>Ebene - Monday</option>
+    <option>Ebene - Tuesday</option>
+  </select>
+
+  <label for="notes">Additional requests</label>
+  <textarea id="notes" rows="3"
+    placeholder="Brède songe, brède martin or other requests..."></textarea>
+
+  <button class="whatsapp" id="orderButton"
+    onclick="sendOrder()">
+    Order via WhatsApp
+  </button>
+
+  <small>
+    Your order is subject to harvest availability
+    and confirmation by GoGu Farm.
+  </small>
+</section>
+
+</main>
+
+<footer>
+  <h3>GoGu Farm</h3>
+  <p>Eat fresh. Eat local. 💚</p>
+  <p>WhatsApp: 5754 0009</p>
+</footer>
+
+<script>
+
+// UPDATE YOUR WEEKLY PRODUCTS HERE
+
+const products = [
+  {name:"Haricot", price:75, unit:"500 g", icon:"🫛"},
+  {name:"Maïs", price:25, unit:"Pièce", icon:"🌽"},
+  {name:"Bringelle", price:35, unit:"500 g", icon:"🍆"},
+  {name:"Chou mauve", price:25, unit:"500 g", icon:"🥬"},
+  {name:"Anguive", price:25, unit:"500 g", icon:"🌱"},
+  {name:"Thym", price:25, unit:"Botte", icon:"🌿"}
+];
+
+const quantities = products.map(() => 0);
+
+function renderProducts() {
+  document.getElementById("products").innerHTML =
+    products.map((p, i) => `
+      <div class="product">
+        <div class="emoji">${p.icon}</div>
+        <h3>${p.name}</h3>
+        <div class="price">Rs ${p.price}</div>
+        <p>${p.unit}</p>
+        <div class="quantity">
+          <button aria-label="Remove ${p.name}"
+            onclick="changeQty(${i},-1)"
+            ${quantities[i] === 0 ? "disabled" : ""}>−</button>
+          <strong>${quantities[i]}</strong>
+          <button aria-label="Add ${p.name}"
+            onclick="changeQty(${i},1)">+</button>
+        </div>
+      </div>
+    `).join("");
+}
+
+function changeQty(index, change) {
+  quantities[index] = Math.max(
+    0, quantities[index] + change
+  );
+  renderProducts();
+  renderBasket();
+}
+
+function getTotal() {
+  return products.reduce(
+    (sum, p, i) => sum + p.price * quantities[i], 0
+  );
+}
+
+function renderBasket() {
+  let html = "";
+
+  products.forEach((p, i) => {
+    if (quantities[i] > 0) {
+      html += `
+        <div class="basket-row">
+          <span>${p.name} × ${quantities[i]}
+          (${p.unit})</span>
+          <strong>Rs ${p.price * quantities[i]}</strong>
+        </div>
+      `;
+    }
+  });
+
+  document.getElementById("basketItems").innerHTML =
+    html || "<p>Your basket is empty.</p>";
+
+  document.getElementById("total").textContent =
+    "Total: Rs " + getTotal();
+}
+
+function sendOrder() {
+  const name = document.getElementById("customer").value.trim();
+  const collection = document.getElementById("collection").value;
+  const notes = document.getElementById("notes").value.trim();
+
+  if (getTotal() === 0 && !notes) {
+    alert("Please select vegetables or enter a request.");
+    return;
+  }
+
+  if (!name) {
+    alert("Please enter your name.");
+    return;
+  }
+
+  if (!collection) {
+    alert("Please choose a collection point.");
+    return;
+  }
+
+  let message = "Hello GoGu Farm! 🌱\n\n";
+  message += "I would like to place an order.\n\n";
+  message += "Name: " + name + "\n\n";
+
+  products.forEach((p, i) => {
+    if (quantities[i] > 0) {
+      message += p.name + ": " + quantities[i] +
+        " x " + p.unit + " - Rs " +
+        p.price * quantities[i] + "\n";
+    }
+  });
+
+  message += "\nCatalogue total: Rs " + getTotal();
+  message += "\nCollection: " + collection;
+
+  if (notes) {
+    message += "\nAdditional requests: " + notes;
+  }
+
+  message += "\n\nPlease confirm availability and final price. Thank you!";
+
+  window.location.href =
+    "https://wa.me/23057540009?text=" +
+    encodeURIComponent(message);
+}
+
+renderProducts();
+renderBasket();
+
+</script>
+
+</body>
+</html>
